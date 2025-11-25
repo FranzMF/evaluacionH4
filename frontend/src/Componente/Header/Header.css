@@ -1,0 +1,265 @@
+
+.header {
+  background: linear-gradient(135deg, #34d399, #10b981);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 2px solid #059669;
+  display: flex;
+  flex-direction: column; /* Para barra de búsqueda arriba */
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+
+.header-search {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+}
+
+.header-search input {
+  width: 100%;
+  max-width: 600px;
+  padding: 0.6rem 1rem;
+  border-radius: 25px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: all 0.3s ease;
+}
+
+.header-search input:focus {
+  box-shadow: 0 0 0 3px rgba(34,197,94,0.25);
+}
+
+
+.header-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: padding 0.3s ease;
+  position: relative;
+}
+
+
+.logo h1 {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #fff;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.logo h1:hover {
+  color: #bbf7d0;
+  transform: rotate(-2deg) scale(1.1);
+}
+
+
+.menu-toggle {
+  display: none;
+  font-size: 2rem;
+  color: #fff;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.menu-toggle:hover {
+  color: #bbf7d0;
+}
+
+
+.nav {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.nav-link {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #fff;
+  padding: 0.5rem 0.8rem;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  left: 50%;
+  bottom: 0;
+  background: #bbf7d0;
+  transition: all 0.3s ease;
+}
+
+.nav-link:hover::after {
+  left: 0;
+  width: 100%;
+}
+
+.nav-link:hover {
+  color: #bbf7d0;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+
+.btn-add-news {
+  background: #34d399;
+  color: #fff;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 25px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-add-news:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(52,211,153,0.35);
+}
+
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-toggle {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #fff;
+  background: none;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dropdown-toggle:hover {
+  color: #bbf7d0;
+  background: rgba(255,255,255,0.15);
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 120%;
+  left: 0;
+  background: #065f46;
+  border-radius: 12px;
+  min-width: 180px;
+  padding: 0.5rem 0;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  z-index: 999;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-item {
+  padding: 0.5rem 1rem;
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+.dropdown-item:hover {
+  background: #10b981;
+  color: #fff;
+}
+
+
+.chat-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 65px;
+  height: 65px;
+  background: #34d399;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  cursor: pointer;
+  z-index: 10000;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.chat-button:hover {
+  transform: scale(1.1);
+  background: #059669;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .header-container {
+    padding: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background: #059669;
+    margin-top: 0.5rem;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .nav.nav-open {
+    display: flex;
+  }
+
+  .nav-link {
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .btn-add-news {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  .dropdown-menu {
+    position: static;
+    background: #064e3b;
+    box-shadow: none;
+    margin: 0;
+    border-radius: 0;
+    padding-left: 1rem;
+  }
+
+  .dropdown.active .dropdown-menu {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dropdown:hover .dropdown-menu {
+    display: none;
+  }
+
+  .header-search {
+    padding: 0.5rem 1rem;
+  }
+
+  .header-search input {
+    max-width: 100%;
+  }
+}

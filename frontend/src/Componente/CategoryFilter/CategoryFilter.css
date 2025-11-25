@@ -1,0 +1,58 @@
+/* src/Componente/CategoryFilter/CategoryFilter.css */
+
+.category-filter {
+  margin: 2rem 0;
+  text-align: center;
+}
+
+.category-filter h3 {
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+  color: #065f46; 
+}
+
+.category-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.category-btn {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  background-color: #ffffff;
+  color: #065f46; 
+  border: 2px solid #10b981; 
+  border-radius: 25px;
+  transition: all 0.3s ease;
+}
+
+.category-btn:hover {
+  border-color: #10b981;
+  color: #10b981;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4); 
+}
+
+.category-btn.active {
+  background-color: #10b981; 
+  color: #ffffff;
+  border-color: #10b981;
+}
+
+@media (max-width: 768px) {
+  .category-filter h3 {
+    font-size: 1.1rem;
+  }
+
+  .category-buttons {
+    gap: 0.75rem;
+  }
+
+  .category-btn {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+  }
+}
